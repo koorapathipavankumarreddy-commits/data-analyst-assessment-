@@ -1,0 +1,110 @@
+rows raw 1206 | exact duplicate rows dropped 6 | final 1200
+work_mode values ['on_site', 'hybrid', 'remote'] | missing source 15
+funnel order violations (hired w/o interview, interview w/o shortlist): 0 0
+shortlisted with <4 steps: 74 of 269
+
+== Q1 hires per 100 applications by source (excl. unknown in ranking) ==
+          size  sum  per100   lo    hi
+source                                
+referral   121   13    10.7  6.4  17.5
+email      160   13     8.1  4.8  13.4
+search     439   25     5.7  3.9   8.3
+college    208    7     3.4  1.6   6.8
+social     257    6     2.3  1.1   5.0
+unknown     15    0     0.0 -0.0  20.4
+hires per 100 by role x source:
+source         college  email  referral  search  social
+role_category                                          
+Data               0.0    3.0       4.8     7.4     4.4
+Design             6.7    7.4      23.1    10.6     3.1
+Finance            0.0    0.0       0.0     2.9     0.0
+Marketing          5.6   15.4      22.2     3.8     4.1
+Operations        20.0    5.3      11.1     5.8     0.0
+Software           0.0   11.4       7.0     4.8     1.4
+applications:
+source         college  email  referral  search  social
+role_category                                          
+Data                34     33        21      81      45
+Design              30     27        13      47      32
+Finance             20     11         8      34      27
+Marketing           36     26        18      79      49
+Operations          15     19        18      52      33
+Software            73     44        43     146      71
+hires:
+source         college  email  referral  search  social
+role_category                                          
+Data                 0      1         1       6       2
+Design               2      2         3       5       1
+Finance              0      0         0       1       0
+Marketing            2      4         4       3       2
+Operations           3      1         2       3       0
+Software             0      5         3       7       1
+top source per role: {'Data': 'search', 'Design': 'referral', 'Finance': 'search', 'Marketing': 'referral', 'Operations': 'college', 'Software': 'email'}
+
+== Q2 shortlist rate by finishing all 4 steps ==
+       size  sum  rate
+all4                  
+all 4   403  195  48.4
+fewer   797   74   9.3
+gap 39.1 pts, ratio 5.2x
+gap 95% CI 33.8 to 44.4 pts
+by steps: {0: 8.5, 1: 5.6, 2: 8.9, 3: 12.8, 4: 48.4}
+by role (all4 vs fewer):
+all4           all 4  fewer
+role_category              
+Data            51.6   10.3
+Design          57.4    8.4
+Finance         47.4    7.7
+Marketing       52.3   10.4
+Operations      50.0   14.1
+Software        41.5    6.7
+by paid:
+all4    all 4  fewer
+paid                
+paid     49.4    9.5
+unpaid   47.0    8.9
+
+== Q3 reply speed paid vs unpaid ==
+          n  mean_days  median_days   p90  no_reply_pct
+paid                                                   
+paid    734       3.22          3.0   6.0         13.08
+unpaid  466       7.62          7.0  14.0         29.61
+paid replied within 3 days of those replied: 64%
+unpaid replied within 3 days of those replied: 15%
+no-reply gap (unpaid-paid) 16.5 pts, 95% CI 11.7 to 21.3
+median diff unpaid-paid (days) boot 95%: [3.0, 4.0] | mean diff CI approx: 4.4
+no-reply % by month and paid:
+paid     paid  unpaid
+month                
+2026-07  11.5    27.0
+2026-08  15.3    34.1
+2026-09  12.8    27.2
+no-reply % by work_mode:
+work_mode
+hybrid     18.3
+on_site    19.9
+remote     20.2
+no-reply % by steps_done:
+steps_done
+0    26.4
+1    23.6
+2    22.2
+3    20.2
+4    13.4
+share paid by role:
+role_category
+Data          61.0
+Design        61.0
+Finance       62.0
+Marketing     60.0
+Operations    60.0
+Software      62.0
+paid vs unpaid, mean reply days by role:
+paid           paid  unpaid
+role_category              
+Data           3.48    7.56
+Design         3.35    8.44
+Finance        3.15    7.62
+Marketing      3.31    7.42
+Operations     3.23    7.24
+Software       2.97    7.53
